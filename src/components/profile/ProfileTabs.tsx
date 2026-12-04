@@ -36,36 +36,38 @@ export function ProfileTabs({
 }: Props) {
   return (
     <Tabs defaultValue="experiences">
-      <TabsList className="flex flex-wrap">
-        <TabsTrigger value="experiences">Experiências</TabsTrigger>
-        <TabsTrigger value="achievements">Conquistas</TabsTrigger>
-        <TabsTrigger value="projects">Projetos</TabsTrigger>
-        <TabsTrigger value="skills">Habilidades</TabsTrigger>
-        <TabsTrigger value="courses">Cursos</TabsTrigger>
-        <TabsTrigger value="learning">Aprendizado</TabsTrigger>
-      </TabsList>
-      <TabsContent value="experiences">
-        <ExperienceList items={experiences} />
-      </TabsContent>
-      <TabsContent value="achievements">
-        <AchievementList
-          items={achievements}
-          experiences={experiences}
-          projects={projects}
-        />
-      </TabsContent>
-      <TabsContent value="projects">
-        <ProjectList items={projects} />
-      </TabsContent>
-      <TabsContent value="skills">
-        <SkillList items={skills} />
-      </TabsContent>
-      <TabsContent value="courses">
-        <CourseList items={courses} />
-      </TabsContent>
-      <TabsContent value="learning">
-        <LearningList items={learningItems} />
-      </TabsContent>
+      <div className="flex flex-col items-center justify-center gap-4">
+        <TabsList className="flex flex-wrap">
+          <TabsTrigger value="experiences">Experiências</TabsTrigger>
+          <TabsTrigger value="achievements">Conquistas</TabsTrigger>
+          <TabsTrigger value="projects">Projetos</TabsTrigger>
+          <TabsTrigger value="skills">Habilidades</TabsTrigger>
+          <TabsTrigger value="courses">Cursos</TabsTrigger>
+          <TabsTrigger value="learning">Aprendizado</TabsTrigger>
+        </TabsList>
+        <TabsContent value="experiences">
+          <ExperienceList items={experiences} />
+        </TabsContent>
+        <TabsContent value="achievements">
+          <AchievementList
+            items={achievements}
+            experiences={experiences}
+            projects={projects}
+          />
+        </TabsContent>
+        <TabsContent value="projects">
+          <ProjectList items={projects} />
+        </TabsContent>
+        <TabsContent value="skills">
+          <SkillList items={skills} />
+        </TabsContent>
+        <TabsContent value="courses">
+          <CourseList items={courses} />
+        </TabsContent>
+        <TabsContent value="learning">
+          <LearningList items={learningItems} />
+        </TabsContent>
+      </div>
     </Tabs>
   );
 }
