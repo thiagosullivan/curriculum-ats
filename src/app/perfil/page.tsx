@@ -7,8 +7,6 @@ import { listSkills } from "@/repository/skills";
 import { listCourses } from "@/repository/courses";
 import { listLearningItems } from "@/repository/learning";
 
-export const dynamic = "force-dynamic";
-
 export default function PerfilPage() {
   const experiences = listExperiences();
   const achievements = listAchievements();
@@ -20,6 +18,7 @@ export default function PerfilPage() {
   return (
     <main className="mx-auto max-w-5xl p-6">
       <h1 className="mb-6 text-2xl font-semibold">Perfil</h1>
+
       <ProfileTabs
         experiences={experiences}
         achievements={achievements}
