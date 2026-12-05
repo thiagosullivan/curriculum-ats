@@ -52,3 +52,31 @@ export const analyzeResponseSchema = z.object({
 });
 
 export type AnalyzeResponsePayload = z.infer<typeof analyzeResponseSchema>;
+
+export const questionTypeSchema = z.enum([
+  "yes_no_partial",
+  "numeric_range",
+  "free_text",
+]);
+
+export const questionSchema = z.object({
+  id: z.string().min(1),
+  topic: z.string().min(1),
+  type: questionTypeSchema,
+  question: z.string().min(1),
+  options: z.array(z.string()).optional(),
+});
+
+export type QuestionPayload = z.infer<typeof questionSchema>;
+
+export const questionsRequestSchema = z.object({
+  resumeId: z.number().int().positive(),
+});
+
+export type QuestionsRequestInput = z.infer<typeof questionsRequestSchema>;
+
+export const questionsResponseSchema = z.object({
+  questions: z.array(questionSchema),
+});
+
+export type QuestionsResponsePayload = z.infer<typeof questionsResponseSchema>;
