@@ -50,3 +50,22 @@ export function updateGeneratedResumeQuestions(
     .returning()
     .get();
 }
+
+export function updateGeneratedResumeFinalization(
+  id: number,
+  input: {
+    answersJson: Record<string, unknown>;
+    filePath: string;
+  },
+) {
+  return db
+    .update(generatedResumes)
+    .set({
+      answersJson: input.answersJson,
+      filePath: input.filePath,
+      status: "completed",
+    })
+    .where(eq(generatedResumes.id, id))
+    .returning()
+    .get();
+}
