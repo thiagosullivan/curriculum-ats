@@ -3,7 +3,9 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { QuestionsPanel } from "@/components/generate/QuestionsPanel";
 import { ResumePreview } from "@/components/generate/ResumePreview";
+import { ApplicationBlock } from "@/components/applications/ApplicationBlock";
 import { getGeneratedResumeById } from "@/repository/generatedResumes";
+import { getApplicationByResumeId } from "@/repository/applications";
 import type {
   FinalResumePayload,
   QuestionPayload,
@@ -23,6 +25,8 @@ function ResumeResult({ id }: { id: string }) {
 
   const resume = getGeneratedResumeById(numericId);
   if (!resume) notFound();
+
+  const existingApplication = getApplicationByResumeId(numericId);
 
   const questionsRaw = resume.questionsJson as unknown as {
     questions: QuestionPayload[];
@@ -62,12 +66,12 @@ function ResumeResult({ id }: { id: string }) {
         </section>
       ) : null}
 
-      {resume.status === "completed" && !finalResume ? (
-        <section>
-          <p className="text-sm text-muted-foreground">
-            Currículo finalizado, mas a pré-visualização não está disponível.
-          </p>
-        </section>
+      {resume.status === "completed" ? (
+        <ApplicationBlock
+          resumeId={resume.id}
+          jobTitle={resume.jobTitle}
+          existingApplicationId={existingApplication?.id ?? null}
+        />
       ) : null}
     </main>
   );
