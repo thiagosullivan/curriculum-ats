@@ -38,3 +38,15 @@ export function updateGeneratedResumeGaps(
     .returning()
     .get();
 }
+
+export function updateGeneratedResumeQuestions(
+  id: number,
+  questionsJson: Record<string, unknown> | null,
+) {
+  return db
+    .update(generatedResumes)
+    .set({ questionsJson })
+    .where(eq(generatedResumes.id, id))
+    .returning()
+    .get();
+}
