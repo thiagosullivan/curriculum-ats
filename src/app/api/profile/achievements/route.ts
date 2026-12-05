@@ -3,8 +3,6 @@ import { NextRequest, NextResponse } from "next/server";
 import { achievementCreateSchema } from "@/lib/validators/profile";
 import { createAchievement } from "@/repository/achievements";
 
-export const runtime = "nodejs";
-
 export async function POST(request: NextRequest) {
   const body = await request.json();
   const parsed = achievementCreateSchema.safeParse(body);

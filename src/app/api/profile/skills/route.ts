@@ -3,8 +3,6 @@ import { NextRequest, NextResponse } from "next/server";
 import { skillCreateSchema } from "@/lib/validators/profile";
 import { createSkill } from "@/repository/skills";
 
-export const runtime = "nodejs";
-
 export async function POST(request: NextRequest) {
   const body = await request.json();
   const parsed = skillCreateSchema.safeParse(body);

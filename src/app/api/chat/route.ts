@@ -13,8 +13,6 @@ import { parseExtraction, stripJsonFences } from "@/services/ai/extractors";
 import type { ChatApiResponse, ExtractedPayload } from "@/lib/chat-types";
 import { insertChatMessage, listChatMessages } from "@/services/ai/chat";
 
-export const runtime = "nodejs";
-
 export async function POST(request: NextRequest) {
   const body = await request.json();
   const parsed = chatRequestSchema.safeParse(body);

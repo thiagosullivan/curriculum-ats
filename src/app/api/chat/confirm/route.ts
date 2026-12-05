@@ -16,8 +16,6 @@ import { createLearningItem } from "@/repository/learning";
 import { insertChatMessage } from "@/services/ai/chat";
 import { mapTypeToPersisted } from "@/services/ai/extractors";
 
-export const runtime = "nodejs";
-
 export async function POST(request: NextRequest) {
   const body = await request.json();
   const parsed = chatConfirmSchema.safeParse(body);

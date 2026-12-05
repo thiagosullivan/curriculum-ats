@@ -3,8 +3,6 @@ import { NextRequest, NextResponse } from "next/server";
 import { learningCreateSchema } from "@/lib/validators/profile";
 import { createLearningItem } from "@/repository/learning";
 
-export const runtime = "nodejs";
-
 export async function POST(request: NextRequest) {
   const body = await request.json();
   const parsed = learningCreateSchema.safeParse(body);

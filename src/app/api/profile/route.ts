@@ -7,8 +7,6 @@ import { listSkills } from "@/repository/skills";
 import { listCourses } from "@/repository/courses";
 import { listLearningItems } from "@/repository/learning";
 
-export const runtime = "nodejs";
-
 export async function GET() {
   return NextResponse.json({
     experiences: listExperiences(),

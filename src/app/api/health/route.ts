@@ -4,8 +4,6 @@ import { sql } from "drizzle-orm";
 import { db } from "@/db/client";
 import { getEnv } from "@/lib/env";
 
-export const runtime = "nodejs";
-
 type HealthStatus = {
   sqlite: "ok" | "error";
   deepseekApiKey: "configured" | "missing";
