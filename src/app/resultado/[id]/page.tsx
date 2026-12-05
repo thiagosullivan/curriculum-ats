@@ -2,11 +2,19 @@
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { QuestionsPanel } from "@/components/generate/QuestionsPanel";
+import { ResumePreview } from "@/components/generate/ResumePreview";
 import { getGeneratedResumeById } from "@/repository/generatedResumes";
-import type { QuestionPayload } from "@/lib/validators/generate";
+import type {
+  FinalResumePayload,
+  QuestionPayload,
+} from "@/lib/validators/generate";
 
 type PageProps = {
   params: Promise<{ id: string }>;
+};
+
+type AnswersShape = {
+  resume?: FinalResumePayload;
 };
 
 function ResumeResult({ id }: { id: string }) {
@@ -19,8 +27,10 @@ function ResumeResult({ id }: { id: string }) {
   const questionsRaw = resume.questionsJson as unknown as {
     questions: QuestionPayload[];
   } | null;
+  const answersRaw = resume.answersJson as unknown as AnswersShape | null;
 
   const questions = questionsRaw?.questions ?? [];
+  const finalResume = answersRaw?.resume ?? null;
 
   return (
     <main className="mx-auto max-w-3xl space-y-6 p-6">
@@ -52,11 +62,16 @@ function ResumeResult({ id }: { id: string }) {
         </section>
       ) : null}
 
-      {resume.status === "completed" ? (
+      {resume.status === "completed" && finalResume ? (
+        <section>
+          <ResumePreview resumeId={resume.id} resume={finalResume} />
+        </section>
+      ) : null}
+
+      {resume.status === "completed" && !finalResume ? (
         <section>
           <p className="text-sm text-muted-foreground">
-            Currículo finalizado. Pré-visualização e download entram na próxima
-            fase.
+            Currículo finalizado, mas a pré-visualização não está disponível.
           </p>
         </section>
       ) : null}
