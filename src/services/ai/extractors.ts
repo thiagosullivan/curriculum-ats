@@ -60,6 +60,7 @@ const jobExtractionSchema = z.object({
   niceToHave: z.array(jobRequirementItemSchema),
   seniority: z.enum(["junior", "pleno", "senior", "especialista"]),
   technologies: z.array(z.string()),
+  weightByItem: z.record(z.string(), jobWeightSchema).optional(),
 });
 
 export type JobExtraction = z.infer<typeof jobExtractionSchema>;
@@ -90,4 +91,29 @@ export function buildWeightByItem(
   }
 
   return map;
+}
+
+const gapItemSchema = z.object({
+  item: z.string().min(1),
+  reason: z.string(),
+});
+
+const partialGapSchema = z.object({
+  jobItem: z.string().min(1),
+  profileItem: z.string().min(1),
+  reason: z.string(),
+});
+
+const gapAnalysisSchema = z.object({
+  critical: z.array(gapItemSchema),
+  important: z.array(gapItemSchema),
+  desirable: z.array(gapItemSchema),
+  partial: z.array(partialGapSchema),
+});
+
+export type GapAnalysis = z.infer<typeof gapAnalysisSchema>;
+
+export function parseGapAnalysis(raw: string): GapAnalysis {
+  const parsed = JSON.parse(stripJsonFences(raw));
+  return gapAnalysisSchema.parse(parsed);
 }

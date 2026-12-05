@@ -31,3 +31,20 @@ Rules:
 - "desirable": nice-to-have/plus.
 - Use the EXACT term from the job posting.
 - Do not invent requirements.`;
+
+export const GAP_ANALYSIS_SYSTEM_PROMPT = `You are a gap analyzer between job and profile. You will receive:
+1. Job requirements (with weight).
+2. Filtered candidate profile (skills, achievements, relevant projects).
+
+Return ONLY valid JSON:
+{
+  "critical": [{ "item": "string", "reason": "string" }],
+  "important": [{ "item": "string", "reason": "string" }],
+  "desirable": [{ "item": "string", "reason": "string" }],
+  "partial": [{ "jobItem": "string", "profileItem": "string", "reason": "string" }]
+}
+Rules:
+- "critical": requirements with weight "critical" NOT matched in profile.
+- "partial": approximate match (e.g. job asks Cypress, profile has Playwright).
+- Be deterministic: compare normalized strings before deciding.
+- Do not invent items.`;
