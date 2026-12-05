@@ -1,4 +1,5 @@
 // src/app/perfil/page.tsx
+import { FeederSection } from "@/components/chat/FeederSection";
 import { ProfileTabs } from "@/components/profile/ProfileTabs";
 import { listExperiences } from "@/repository/experiences";
 import { listAchievements } from "@/repository/achievements";
@@ -18,7 +19,7 @@ export default function PerfilPage() {
   return (
     <main className="mx-auto max-w-5xl p-6">
       <h1 className="mb-6 text-2xl font-semibold">Perfil</h1>
-
+      <FeederSection />
       <ProfileTabs
         experiences={experiences}
         achievements={achievements}
