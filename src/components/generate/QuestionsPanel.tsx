@@ -2,6 +2,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { QuestionCard } from "@/components/generate/QuestionCard";
 import type { QuestionPayload } from "@/lib/validators/generate";
@@ -9,10 +10,10 @@ import type { QuestionPayload } from "@/lib/validators/generate";
 type Props = {
   resumeId: number;
   questions: QuestionPayload[];
-  onSubmitted: () => void;
 };
 
-export function QuestionsPanel({ resumeId, questions, onSubmitted }: Props) {
+export function QuestionsPanel({ resumeId, questions }: Props) {
+  const router = useRouter();
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
@@ -43,7 +44,7 @@ export function QuestionsPanel({ resumeId, questions, onSubmitted }: Props) {
       return;
     }
 
-    onSubmitted();
+    router.refresh();
   }
 
   return (

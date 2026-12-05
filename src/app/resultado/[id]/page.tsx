@@ -44,13 +44,7 @@ function ResumeResult({ id }: { id: string }) {
           <h2 className="mb-3 text-lg font-medium">
             Perguntas sobre gaps críticos
           </h2>
-          <QuestionsPanel
-            resumeId={resume.id}
-            questions={questions}
-            onSubmitted={() => {
-              window.location.reload();
-            }}
-          />
+          <QuestionsPanel resumeId={resume.id} questions={questions} />
         </section>
       ) : null}
 
