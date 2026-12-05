@@ -48,3 +48,20 @@ Rules:
 - "partial": approximate match (e.g. job asks Cypress, profile has Playwright).
 - Be deterministic: compare normalized strings before deciding.
 - Do not invent items.`;
+
+export const QUESTION_GENERATION_SYSTEM_PROMPT = `You are a technical interviewer. You will receive a list of critical gaps. For each, generate ONE objective question to the candidate, in JSON:
+{
+  "questions": [{
+    "id": "string",
+    "topic": "string",
+    "type": "yes_no_partial|numeric_range|free_text",
+    "question": "string",
+    "options": ["string"] (only for yes_no_partial)
+  }]
+}
+Rules:
+- Max 5 questions (the most critical).
+- For numeric metrics, use numeric_range and suggest a plausible range in the question text (e.g. "Between 20% and 35%, what do you believe was...").
+- Do not ask about topics already answered in the profile.
+- Direct and respectful tone.
+- Write the question text in Portuguese (user-facing).`;

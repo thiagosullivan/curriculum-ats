@@ -117,3 +117,32 @@ export function parseGapAnalysis(raw: string): GapAnalysis {
   const parsed = JSON.parse(stripJsonFences(raw));
   return gapAnalysisSchema.parse(parsed);
 }
+
+const questionTypeSchema = z.enum([
+  "yes_no_partial",
+  "numeric_range",
+  "free_text",
+]);
+
+export type QuestionType = z.infer<typeof questionTypeSchema>;
+
+const questionSchema = z.object({
+  id: z.string().min(1),
+  topic: z.string().min(1),
+  type: questionTypeSchema,
+  question: z.string().min(1),
+  options: z.array(z.string()).optional(),
+});
+
+export type Question = z.infer<typeof questionSchema>;
+
+const questionsResponseSchema = z.object({
+  questions: z.array(questionSchema),
+});
+
+export type QuestionsResponse = z.infer<typeof questionsResponseSchema>;
+
+export function parseQuestions(raw: string): Question[] {
+  const parsed = JSON.parse(stripJsonFences(raw));
+  return questionsResponseSchema.parse(parsed).questions;
+}
