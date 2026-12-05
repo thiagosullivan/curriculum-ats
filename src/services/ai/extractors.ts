@@ -146,3 +146,69 @@ export function parseQuestions(raw: string): Question[] {
   const parsed = JSON.parse(stripJsonFences(raw));
   return questionsResponseSchema.parse(parsed).questions;
 }
+
+const resumeBulletSchema = z.object({
+  text: z.string().min(1),
+  metricEstimated: z.boolean().default(false),
+});
+
+const resumeExperienceSchema = z.object({
+  company: z.string().min(1),
+  role: z.string().min(1),
+  startDate: z.string().min(1),
+  endDate: z.string().min(1),
+  bullets: z.array(resumeBulletSchema),
+});
+
+const resumeSkillGroupSchema = z.object({
+  category: z.string().min(1),
+  items: z.array(z.string()),
+});
+
+const resumeEducationSchema = z.object({
+  institution: z.string().min(1),
+  degree: z.string().min(1),
+  startDate: z.string(),
+  endDate: z.string(),
+});
+
+const resumeCourseSchema = z.object({
+  name: z.string().min(1),
+  institution: z.string().min(1),
+  year: z.string().min(1),
+});
+
+const resumeLanguageSchema = z.object({
+  name: z.string().min(1),
+  level: z.string().min(1),
+});
+
+const resumeLinksSchema = z.object({
+  linkedin: z.string().optional().default(""),
+  github: z.string().optional().default(""),
+});
+
+const resumeSchema = z.object({
+  targetTitle: z.string().min(1),
+  summary: z.string().min(1),
+  experiences: z.array(resumeExperienceSchema),
+  skills: z.array(resumeSkillGroupSchema),
+  education: z.array(resumeEducationSchema),
+  courses: z.array(resumeCourseSchema),
+  languages: z.array(resumeLanguageSchema),
+  links: resumeLinksSchema,
+});
+
+export type ResumeBullet = z.infer<typeof resumeBulletSchema>;
+export type ResumeExperience = z.infer<typeof resumeExperienceSchema>;
+export type ResumeSkillGroup = z.infer<typeof resumeSkillGroupSchema>;
+export type ResumeEducation = z.infer<typeof resumeEducationSchema>;
+export type ResumeCourse = z.infer<typeof resumeCourseSchema>;
+export type ResumeLanguage = z.infer<typeof resumeLanguageSchema>;
+export type ResumeLinks = z.infer<typeof resumeLinksSchema>;
+export type FinalResume = z.infer<typeof resumeSchema>;
+
+export function parseFinalResume(raw: string): FinalResume {
+  const parsed = JSON.parse(stripJsonFences(raw));
+  return resumeSchema.parse(parsed);
+}
