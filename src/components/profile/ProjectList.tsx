@@ -98,7 +98,9 @@ export function ProjectList({ items }: Props) {
         <CardContent>
           <form onSubmit={handleSubmit} className="grid gap-3 sm:grid-cols-2">
             <div>
-              <Label htmlFor="proj-name">Nome</Label>
+              <Label htmlFor="proj-name" className="mb-2">
+                Nome
+              </Label>
               <Input
                 id="proj-name"
                 value={form.name}
@@ -109,7 +111,9 @@ export function ProjectList({ items }: Props) {
               />
             </div>
             <div>
-              <Label htmlFor="proj-status">Status</Label>
+              <Label htmlFor="proj-status" className="mb-2">
+                Status
+              </Label>
               <Input
                 id="proj-status"
                 value={form.status}
@@ -120,7 +124,9 @@ export function ProjectList({ items }: Props) {
               />
             </div>
             <div className="sm:col-span-2">
-              <Label htmlFor="proj-description">Descrição</Label>
+              <Label htmlFor="proj-description" className="mb-2">
+                Descrição
+              </Label>
               <Input
                 id="proj-description"
                 value={form.description}
@@ -134,7 +140,9 @@ export function ProjectList({ items }: Props) {
               />
             </div>
             <div>
-              <Label htmlFor="proj-stack">Stack (separada por vírgula)</Label>
+              <Label htmlFor="proj-stack" className="mb-2">
+                Stack (separada por vírgula)
+              </Label>
               <Input
                 id="proj-stack"
                 value={form.stack}
@@ -144,7 +152,9 @@ export function ProjectList({ items }: Props) {
               />
             </div>
             <div>
-              <Label htmlFor="proj-link">Link</Label>
+              <Label htmlFor="proj-link" className="mb-2">
+                Link
+              </Label>
               <Input
                 id="proj-link"
                 value={form.link}

@@ -103,7 +103,9 @@ export function SkillList({ items }: Props) {
         <CardContent>
           <form onSubmit={handleSubmit} className="grid gap-3 sm:grid-cols-2">
             <div>
-              <Label htmlFor="skill-name">Nome</Label>
+              <Label htmlFor="skill-name" className="mb-2">
+                Nome
+              </Label>
               <Input
                 id="skill-name"
                 value={form.name}
@@ -114,7 +116,9 @@ export function SkillList({ items }: Props) {
               />
             </div>
             <div>
-              <Label htmlFor="skill-category">Categoria</Label>
+              <Label htmlFor="skill-category" className="mb-2">
+                Categoria
+              </Label>
               <Input
                 id="skill-category"
                 value={form.category}
@@ -125,7 +129,9 @@ export function SkillList({ items }: Props) {
               />
             </div>
             <div>
-              <Label htmlFor="skill-level">Nível</Label>
+              <Label htmlFor="skill-level" className="mb-2">
+                Nível
+              </Label>
               <select
                 id="skill-level"
                 className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
@@ -147,7 +153,7 @@ export function SkillList({ items }: Props) {
               </select>
             </div>
             <div>
-              <Label htmlFor="skill-usedin">
+              <Label htmlFor="skill-usedin" className="mb-2">
                 Usada em (separado por vírgula)
               </Label>
               <Input

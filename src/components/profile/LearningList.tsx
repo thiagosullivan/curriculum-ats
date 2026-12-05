@@ -87,7 +87,9 @@ export function LearningList({ items }: Props) {
         <CardContent>
           <form onSubmit={handleSubmit} className="grid gap-3 sm:grid-cols-2">
             <div>
-              <Label htmlFor="learn-name">Nome</Label>
+              <Label htmlFor="learn-name" className="mb-2">
+                Nome
+              </Label>
               <Input
                 id="learn-name"
                 value={form.name}
@@ -98,7 +100,9 @@ export function LearningList({ items }: Props) {
               />
             </div>
             <div>
-              <Label htmlFor="learn-status">Status</Label>
+              <Label htmlFor="learn-status" className="mb-2">
+                Status
+              </Label>
               <Input
                 id="learn-status"
                 value={form.status}
@@ -108,7 +112,7 @@ export function LearningList({ items }: Props) {
                 required
               />
             </div>
-            <div className="sm:col-span-2">
+            <div className="sm:col-span-2 mb-2">
               <Label htmlFor="learn-context">Contexto</Label>
               <Input
                 id="learn-context"

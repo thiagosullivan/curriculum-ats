@@ -130,7 +130,9 @@ export function ExtractedDataPanel({
       <div className="flex-1 space-y-3 overflow-y-auto">
         {Object.keys(draft).map((key) => (
           <div key={key}>
-            <Label htmlFor={`field-${key}`}>{key}</Label>
+            <Label htmlFor={`field-${key}`} className="mb-2">
+              {key}
+            </Label>
             <Input
               id={`field-${key}`}
               value={draft[key] ?? ""}

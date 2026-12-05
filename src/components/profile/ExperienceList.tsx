@@ -95,7 +95,9 @@ export function ExperienceList({ items }: Props) {
         <CardContent>
           <form onSubmit={handleSubmit} className="grid gap-3 sm:grid-cols-2">
             <div>
-              <Label htmlFor="exp-company">Empresa</Label>
+              <Label htmlFor="exp-company" className="mb-2">
+                Empresa
+              </Label>
               <Input
                 id="exp-company"
                 value={form.company}
@@ -106,7 +108,9 @@ export function ExperienceList({ items }: Props) {
               />
             </div>
             <div>
-              <Label htmlFor="exp-role">Cargo</Label>
+              <Label htmlFor="exp-role" className="mb-2">
+                Cargo
+              </Label>
               <Input
                 id="exp-role"
                 value={form.role}
@@ -117,7 +121,9 @@ export function ExperienceList({ items }: Props) {
               />
             </div>
             <div>
-              <Label htmlFor="exp-start">Início (MM/YYYY)</Label>
+              <Label htmlFor="exp-start" className="mb-2">
+                Início (MM/YYYY)
+              </Label>
               <Input
                 id="exp-start"
                 value={form.startDate}
@@ -128,7 +134,9 @@ export function ExperienceList({ items }: Props) {
               />
             </div>
             <div>
-              <Label htmlFor="exp-end">Fim (MM/YYYY ou vazio)</Label>
+              <Label htmlFor="exp-end" className="mb-2">
+                Fim (MM/YYYY ou vazio)
+              </Label>
               <Input
                 id="exp-end"
                 value={form.endDate}
@@ -138,7 +146,9 @@ export function ExperienceList({ items }: Props) {
               />
             </div>
             <div className="sm:col-span-2">
-              <Label htmlFor="exp-description">Descrição</Label>
+              <Label htmlFor="exp-description" className="mb-2">
+                Descrição
+              </Label>
               <Input
                 id="exp-description"
                 value={form.description}

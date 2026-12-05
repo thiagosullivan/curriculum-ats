@@ -94,7 +94,9 @@ export function CourseList({ items }: Props) {
         <CardContent>
           <form onSubmit={handleSubmit} className="grid gap-3 sm:grid-cols-2">
             <div>
-              <Label htmlFor="course-name">Nome</Label>
+              <Label htmlFor="course-name" className="mb-2">
+                Nome
+              </Label>
               <Input
                 id="course-name"
                 value={form.name}
@@ -105,7 +107,9 @@ export function CourseList({ items }: Props) {
               />
             </div>
             <div>
-              <Label htmlFor="course-institution">Instituição</Label>
+              <Label htmlFor="course-institution" className="mb-2">
+                Instituição
+              </Label>
               <Input
                 id="course-institution"
                 value={form.institution}
@@ -119,7 +123,9 @@ export function CourseList({ items }: Props) {
               />
             </div>
             <div>
-              <Label htmlFor="course-year">Ano</Label>
+              <Label htmlFor="course-year" className="mb-2">
+                Ano
+              </Label>
               <Input
                 id="course-year"
                 value={form.year}
@@ -130,7 +136,7 @@ export function CourseList({ items }: Props) {
               />
             </div>
             <div>
-              <Label htmlFor="course-technologies">
+              <Label htmlFor="course-technologies" className="mb-2">
                 Tecnologias (separadas por vírgula)
               </Label>
               <Input

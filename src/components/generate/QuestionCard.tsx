@@ -40,7 +40,9 @@ export function QuestionCard({ question, value, onChange }: Props) {
         </div>
       ) : question.type === "numeric_range" ? (
         <div>
-          <Label htmlFor={`q-${question.id}`}>Valor</Label>
+          <Label htmlFor={`q-${question.id}`} className="mb-2">
+            Valor
+          </Label>
           <Input
             id={`q-${question.id}`}
             value={value}
@@ -50,7 +52,9 @@ export function QuestionCard({ question, value, onChange }: Props) {
         </div>
       ) : (
         <div>
-          <Label htmlFor={`q-${question.id}`}>Resposta</Label>
+          <Label htmlFor={`q-${question.id}`} className="mb-2">
+            Resposta
+          </Label>
           <Input
             id={`q-${question.id}`}
             value={value}

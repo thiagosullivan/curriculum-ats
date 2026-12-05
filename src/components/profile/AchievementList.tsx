@@ -108,7 +108,9 @@ export function AchievementList({ items, experiences, projects }: Props) {
         <CardContent>
           <form onSubmit={handleSubmit} className="grid gap-3 sm:grid-cols-2">
             <div>
-              <Label htmlFor="ach-experience">Experiência (opcional)</Label>
+              <Label htmlFor="ach-experience" className="mb-2">
+                Experiência (opcional)
+              </Label>
               <select
                 id="ach-experience"
                 className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
@@ -129,7 +131,9 @@ export function AchievementList({ items, experiences, projects }: Props) {
               </select>
             </div>
             <div>
-              <Label htmlFor="ach-project">Projeto (opcional)</Label>
+              <Label htmlFor="ach-project" className="mb-2">
+                Projeto (opcional)
+              </Label>
               <select
                 id="ach-project"
                 className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
@@ -147,7 +151,9 @@ export function AchievementList({ items, experiences, projects }: Props) {
               </select>
             </div>
             <div className="sm:col-span-2">
-              <Label htmlFor="ach-description">Descrição</Label>
+              <Label htmlFor="ach-description" className="mb-2">
+                Descrição
+              </Label>
               <Input
                 id="ach-description"
                 value={form.description}
@@ -161,7 +167,7 @@ export function AchievementList({ items, experiences, projects }: Props) {
               />
             </div>
             <div>
-              <Label htmlFor="ach-technologies">
+              <Label htmlFor="ach-technologies" className="mb-2">
                 Tecnologias (separadas por vírgula)
               </Label>
               <Input
@@ -176,7 +182,9 @@ export function AchievementList({ items, experiences, projects }: Props) {
               />
             </div>
             <div>
-              <Label htmlFor="ach-metric">Métrica de resultado</Label>
+              <Label htmlFor="ach-metric" className="mb-2">
+                Métrica de resultado
+              </Label>
               <Input
                 id="ach-metric"
                 value={form.resultMetric}
