@@ -42,3 +42,52 @@ export function stripJsonFences(raw: string): string {
   }
   return trimmed;
 }
+
+const jobWeightSchema = z.enum(["critical", "important", "desirable"]);
+
+export type JobWeight = z.infer<typeof jobWeightSchema>;
+
+const jobRequirementItemSchema = z.object({
+  item: z.string().min(1),
+  justification: z.string(),
+  weight: jobWeightSchema,
+});
+
+export type JobRequirementItem = z.infer<typeof jobRequirementItemSchema>;
+
+const jobExtractionSchema = z.object({
+  required: z.array(jobRequirementItemSchema),
+  niceToHave: z.array(jobRequirementItemSchema),
+  seniority: z.enum(["junior", "pleno", "senior", "especialista"]),
+  technologies: z.array(z.string()),
+});
+
+export type JobExtraction = z.infer<typeof jobExtractionSchema>;
+
+export function parseJobExtraction(raw: string): JobExtraction {
+  const parsed = JSON.parse(stripJsonFences(raw));
+  return jobExtractionSchema.parse(parsed);
+}
+
+const weightRank: Record<JobWeight, number> = {
+  critical: 3,
+  important: 2,
+  desirable: 1,
+};
+
+export function buildWeightByItem(
+  extraction: JobExtraction,
+): Record<string, JobWeight> {
+  const map: Record<string, JobWeight> = {};
+
+  for (const entry of [...extraction.required, ...extraction.niceToHave]) {
+    const key = entry.item.trim();
+    if (!key) continue;
+    const current = map[key];
+    if (!current || weightRank[entry.weight] > weightRank[current]) {
+      map[key] = entry.weight;
+    }
+  }
+
+  return map;
+}

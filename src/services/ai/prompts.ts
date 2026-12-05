@@ -17,3 +17,17 @@ Rules:
 - For "learning": data must include name, status, context (optional).
 - Dates in MM/YYYY format.
 - Write data values in Portuguese (user-facing content).`;
+
+export const JOB_EXTRACTION_SYSTEM_PROMPT = `You are a job description analyzer. You will receive a job posting text and return ONLY valid JSON:
+{
+  "required": [{ "item": "string", "justification": "excerpt", "weight": "critical|important|desirable" }],
+  "niceToHave": [{ "item": "string", "justification": "excerpt", "weight": "critical|important|desirable" }],
+  "seniority": "junior|pleno|senior|especialista",
+  "technologies": ["string"]
+}
+Rules:
+- "critical": explicitly stated as mandatory/required.
+- "important": highlighted but not mandatory.
+- "desirable": nice-to-have/plus.
+- Use the EXACT term from the job posting.
+- Do not invent requirements.`;
