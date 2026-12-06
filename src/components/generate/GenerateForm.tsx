@@ -33,12 +33,6 @@ export function GenerateForm() {
     event.preventDefault();
     if (!canSubmit) return;
 
-    console.log("DEBUG canSubmit:", canSubmit, {
-      jobTextLen: jobText.length,
-      targetTitleLen: targetTitle.length,
-      busy,
-    });
-
     setError(null);
 
     try {
@@ -122,13 +116,9 @@ export function GenerateForm() {
         <p className="text-sm text-muted-foreground">{stepLabels[step]}</p>
       ) : null}
 
-      <button
-        type="submit"
-        disabled={!canSubmit}
-        className="rounded-md bg-primary px-4 py-2 text-sm text-primary-foreground disabled:opacity-50"
-      >
+      <Button type="submit" disabled={!canSubmit}>
         Analisar vaga
-      </button>
+      </Button>
     </form>
   );
 }
