@@ -8,6 +8,22 @@ export type AtsValidationResult = {
   errors: string[];
 };
 
+/**
+ * Validates the final resume against the ATS checklist (Section 10).
+ *
+ * Items covered here:
+ * - No control characters.
+ * - Target title and summary not empty.
+ * - Dates in MM/YYYY (or "atual").
+ * - Consistent bullet character across the resume (all "-" or all "•").
+ * - Estimated length under 2 pages (~1400 words).
+ *
+ * Items guaranteed by the schema/JSON (no validation needed):
+ * - No tables, double columns, text boxes, headers/footers (JSON has no such fields).
+ * - No icons, graphs, images, emojis (JSON has no such fields).
+ * - Links as plain text (linkedin/github are plain strings).
+ * - Section headings standardized (the DOCX generator uses fixed uppercase headings).
+ */
 export function validateAtsResume(resume: FinalResume): AtsValidationResult {
   const errors: string[] = [];
 
@@ -23,6 +39,8 @@ export function validateAtsResume(resume: FinalResume): AtsValidationResult {
   if (resume.summary.trim().length === 0) {
     errors.push("Summary is empty.");
   }
+
+  const bulletChars = new Set<string>();
 
   for (const experience of resume.experiences) {
     if (!experience.company || !experience.role) {
@@ -48,7 +66,17 @@ export function validateAtsResume(resume: FinalResume): AtsValidationResult {
           `Experience ${experience.company} bullet contains control characters.`,
         );
       }
+      const firstChar = bullet.text.trimStart().charAt(0);
+      if (firstChar === "-" || firstChar === "•" || firstChar === "*") {
+        bulletChars.add(firstChar);
+      }
     }
+  }
+
+  if (bulletChars.size > 1) {
+    errors.push(
+      `Inconsistent bullet characters found: ${Array.from(bulletChars).join(", ")}. Use a single character.`,
+    );
   }
 
   const wordCount = estimateWordCount(resume);
